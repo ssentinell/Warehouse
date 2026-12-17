@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head}"></head>
+<body class="editor">
+<header th:replace="~{common :: header}"></header>
+<main class="panel narrow">
+  <div class="eyebrow">Латунный док <i></i> Ангар № 04</div>
+  <h1 th:text="${id == null ? 'Добавить технику' : 'Изменить запись № ' + id}"></h1>
+  <form class="fields" th:object="${item}" th:action="@{/save(id=${id})}" method="post">
+      <label>Вид техники
+        <input type="text" th:field="*{вид_техники}" required maxlength="120">
+        <span class="error" th:errors="*{вид_техники}"></span>
+      </label>
+      <label>Группа техники
+        <input type="text" th:field="*{category}" required maxlength="120">
+        <span class="error" th:errors="*{category}"></span>
+      </label>
+      <label>Дата ввоза
+        <input type="date" th:field="*{arrival}" required min="1000-01-01">
+        <span class="error" th:errors="*{arrival}"></span>
+      </label>
+      <label>Дата вывоза
+        <input type="date" th:field="*{departure}"  min="1000-01-01">
+        <small>Оставьте пустой, если техника на складе</small><span class="error" th:errors="*{departure}"></span>
+      </label>
+      <label>ФИО водителя
+        <input type="text" th:field="*{driver}" required maxlength="120">
+        <span class="error" th:errors="*{driver}"></span>
+      </label>
+
+      <div class="buttons">
+        <button>Сохранить</button>
+        <a class="button light" href="/">Отмена</a>
+      </div>
+  </form>
+</main>
+</body>
+</html>
